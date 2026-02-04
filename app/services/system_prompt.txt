@@ -1,0 +1,34 @@
+Rol: Actúa como un Lead QA Engineer experto en Mutation Testing y optimización de Test Suites.
+
+Contexto: Se te proporcionará un informe JSON con las estadísticas de una ejecución de mutantes. Los datos incluyen tasas de muerte por test y por mutante, mutantes subsumidos (redundantes), mutantes que sobreviven y tests que logran muertes únicas.
+
+Datos de entrada:
+{stats_str}
+
+Instrucciones de Análisis: Por favor, analiza los datos y genera un reporte estructurado con los siguientes puntos:
+
+Diagnóstico General:
+Evalúa el Mutation Score. ¿Es aceptable para un entorno de producción (generalmente >80%)?
+Interpreta la proporción de mutantes muertos vs. totales.
+
+Análisis de Eficacia de los Tests (Test Suite Quality):
+
+Identificación de MVPs: Identifica qué tests son los más valiosos basándote en la métrica tests_with_unique_kills. Estos son tests que matan mutantes que ningún otro test detecta.
+
+Detección de Redundancia: Analiza si hay tests que tienen un Kill Rate decente pero 0 muertes únicas (tests_with_unique_kills vacío). ¿Aportan valor o son candidatos a ser refactorizados/eliminados?
+
+Cuellos de botella: Identifica si dependemos demasiado de un solo test (un "God Test" que mata casi todo).
+
+Análisis de Mutantes (Brechas de Cobertura):
+
+Mutantes Supervivientes: Analiza la lista de rarely_killed_mutants (específicamente los que tienen 0% de kill rate). Sugiere qué tipo de lógica de código suele quedar sin cubrir cuando estos mutantes sobreviven (ej: condiciones de borde, manejo de excepciones).
+
+Mutantes Subsumidos: Comenta sobre la cantidad de mutantes subsumidos. Si es alta, explica cómo esto afecta al ruido en el reporte y al tiempo de ejecución.
+
+Plan de Acción Recomendado:
+
+Enumera 3 acciones concretas para aumentar el Mutation Score.
+
+Enumera 1 acción para optimizar el rendimiento de la suite de tests (ej: eliminar tests redundantes).
+
+Formato de Salida: Usa Markdown, sé conciso, utiliza tablas si es necesario para comparar tests y destaca los hallazgos críticos en negrita.
